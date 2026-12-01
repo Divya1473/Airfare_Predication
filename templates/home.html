@@ -1,0 +1,402 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+\<head>
+&#x20;   \<meta charset="UTF-8">
+&#x20;   \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+&#x20;   \<title>Flight Price Prediction\</title>
+
+```
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 15px;
+
+        background:
+            linear-gradient(rgba(5, 25, 55, 0.72), rgba(8, 40, 80, 0.78)),
+            url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1920&q=80");
+
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 850px;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 20px;
+        padding: 35px 40px 32px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Header */
+
+    .header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .plane-icon {
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 12px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #087cf5, #0056c7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 28px;
+        box-shadow: 0 8px 18px rgba(0, 102, 220, 0.25);
+    }
+
+    .header h1 {
+        color: #172b4d;
+        font-size: 30px;
+        margin-bottom: 7px;
+        font-weight: 700;
+    }
+
+    .header p {
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    /* Form */
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 24px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group label {
+        color: #26374d;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    input,
+    select {
+        width: 100%;
+        height: 48px;
+        border: 1px solid #d5dce5;
+        border-radius: 9px;
+        background: #f9fafc;
+        padding: 0 14px;
+        color: #26374d;
+        font-size: 14px;
+        outline: none;
+        transition: all 0.2s ease;
+    }
+
+    input:hover,
+    select:hover {
+        border-color: #9bb8d8;
+    }
+
+    input:focus,
+    select:focus {
+        background: white;
+        border-color: #087cf5;
+        box-shadow: 0 0 0 3px rgba(8, 124, 245, 0.12);
+    }
+
+    select {
+        cursor: pointer;
+    }
+
+    /* Section headings */
+
+    .section-title {
+        grid-column: span 2;
+        font-size: 16px;
+        font-weight: 700;
+        color: #172b4d;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #e5eaf0;
+        margin-top: 4px;
+    }
+
+    /* Button */
+
+    .button-area {
+        grid-column: span 2;
+        margin-top: 5px;
+    }
+
+    button {
+        width: 100%;
+        height: 52px;
+        border: none;
+        border-radius: 10px;
+
+        background: linear-gradient(135deg, #087cf5, #0066d6);
+        color: white;
+
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+
+        cursor: pointer;
+        box-shadow: 0 8px 18px rgba(0, 102, 214, 0.25);
+
+        transition: all 0.2s ease;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(0, 102, 214, 0.32);
+    }
+
+    button:active {
+        transform: translateY(0);
+    }
+
+    /* Prediction */
+
+    .prediction {
+        margin-top: 25px;
+        padding: 18px 20px;
+        border-radius: 12px;
+        background: #eef7ff;
+        border: 1px solid #cce5ff;
+        text-align: center;
+        color: #0759a5;
+    }
+
+    .prediction-label {
+        display: block;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: #5482a8;
+    }
+
+    .prediction-value {
+        font-size: 22px;
+        font-weight: 700;
+        color: #0759a5;
+    }
+
+    /* Footer */
+
+    .footer {
+        text-align: center;
+        margin-top: 22px;
+        color: #8a96a5;
+        font-size: 12px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 650px) {
+        body {
+            padding: 15px;
+        }
+
+        .card {
+            padding: 25px 20px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+            gap: 17px;
+        }
+
+        .section-title,
+        .button-area {
+            grid-column: span 1;
+        }
+
+        .header h1 {
+            font-size: 25px;
+        }
+    }
+</style>
+```
+
+\</head>
+
+\<body>
+
+\<div class="container">
+
+```
+<div class="card">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="plane-icon">
+            ✈
+        </div>
+
+        <h1>Flight Price Prediction</h1>
+
+        <p>
+            Predict your flight fare using machine learning
+        </p>
+    </div>
+
+    <form action="/predict" method="post" class="form-grid">
+
+        <!-- Travel Information -->
+
+        <div class="section-title">
+            ✈ Travel Information
+        </div>
+
+        <div class="form-group">
+            <label for="Dep_Time">Departure Date & Time</label>
+
+            <div class="input-wrapper">
+                <input
+                    type="datetime-local"
+                    id="Dep_Time"
+                    name="Dep_Time"
+                    required
+                >
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="Arrival_Time">Arrival Date & Time</label>
+
+            <div class="input-wrapper">
+                <input
+                    type="datetime-local"
+                    id="Arrival_Time"
+                    name="Arrival_Time"
+                    required
+                >
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="Source">Source</label>
+
+            <select id="Source" name="Source" required>
+                <option value="Banglore">Banglore</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Cochin">Cochin</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Mumbai">Mumbai</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="Destination">Destination</label>
+
+            <select id="Destination" name="Destination" required>
+                <option value="Banglore">Banglore</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Cochin">Cochin</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Mumbai">Mumbai</option>
+            </select>
+        </div>
+
+        <!-- Flight Details -->
+
+        <div class="section-title">
+            🛫 Flight Details
+        </div>
+
+        <div class="form-group">
+            <label for="Total_Stops">Number of Stops</label>
+
+            <select id="Total_Stops" name="Total_Stops" required>
+                <option value="non-stop">Non-stop</option>
+                <option value="1 stop">1 Stop</option>
+                <option value="2 stops">2 Stops</option>
+                <option value="3 stops">3 Stops</option>
+                <option value="4 stops">4 Stops</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="Airline">Airline</label>
+
+            <select id="Airline" name="Airline" required>
+                <option value="Jet Airways">Jet Airways</option>
+                <option value="IndiGo">IndiGo</option>
+                <option value="Air India">Air India</option>
+                <option value="Multiple carriers">Multiple carriers</option>
+                <option value="SpiceJet">SpiceJet</option>
+                <option value="Vistara">Vistara</option>
+                <option value="Air Asia">Air Asia</option>
+                <option value="GoAir">GoAir</option>
+                <option value="Multiple carriers Premium economy">
+                    Multiple carriers Premium economy
+                </option>
+                <option value="Jet Airways Business">
+                    Jet Airways Business
+                </option>
+                <option value="Vistara Premium economy">
+                    Vistara Premium economy
+                </option>
+                <option value="Trujet">Trujet</option>
+            </select>
+        </div>
+
+        <!-- Button -->
+
+        <div class="button-area">
+            <button type="submit">
+                Predict Flight Price
+            </button>
+        </div>
+
+    </form>
+
+    <!-- Prediction Result -->
+
+    {% if prediction_text %}
+    <div class="prediction">
+        <span class="prediction-label">Estimated Flight Fare</span>
+        <div class="prediction-value">
+            {{ prediction_text }}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        Machine Learning Based Flight Price Prediction System
+    </div>
+
+</div>
+```
+
+\</div>
+
+\</body> \</html>
